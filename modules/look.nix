@@ -33,7 +33,6 @@ in {
         qt6Packages.qt6ct
         adwaita-icon-theme
         hicolor-icon-theme
-        gnome-icon-theme
         qogir-icon-theme
       ];
     };

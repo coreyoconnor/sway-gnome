@@ -73,7 +73,7 @@ in with sway-gnome-pkgs;
     services = {
       dbus = {
         enable = true;
-        packages = [pkgs.gcr];
+        packages = [pkgs.gcr_4];
       };
 
       gnome = {
