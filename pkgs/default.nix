@@ -6,16 +6,9 @@
 }:
 with lib; let
   cfg = config.sway-gnome;
-  sway-unwrapped = cfg.package;
-in rec {
-  # sway-unwrapped = pkgs.sway-unwrapped.overrideAttrs (_: old: {
-  #     patches = old.patches ++ [
-  #       ./bigger-sway-drop-region.patch
-  #     ];
-  # });
-
+in {
   sway = pkgs.sway.override {
-    sway-unwrapped = sway-unwrapped;
+    sway-unwrapped = cfg.package;
     dbusSupport = false;
     enableXWayland = true;
     isNixOS = true;
@@ -101,23 +94,5 @@ in rec {
     passthru = {
       providedSessions = ["sway-gnome"];
     };
-  };
-  # Prioritize nautilus by default when opening directories
-  mimeAppsList = pkgs.writeTextFile {
-    name = "gnome-mimeapps";
-    destination = "/share/applications/mimeapps.list";
-    text = ''
-      [Default Applications]
-      inode/directory=nautilus.desktop;org.gnome.Nautilus.desktop
-    '';
-  };
-
-  gnome-session-manager-overrides = pkgs.writeTextFile {
-    name = "overrides.conf";
-    text = ''
-      [Service]
-      ExecStart=
-      ExecStart=${pkgs.gnome-session}/bin/gnome-session --session=%i --debug --failsafe
-    '';
   };
 }

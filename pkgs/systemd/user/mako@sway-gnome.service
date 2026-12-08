@@ -1,6 +1,7 @@
 [Unit]
 Description=A lightweight Wayland notification daemon
 Documentation=man:mako(1)
+PartOf=graphical-session.target
 After=graphical-session.target
 
 After=gnome-session-initialized.target
@@ -9,3 +10,4 @@ Conflicts=mako.service
 [Service]
 Type=simple
 ExecStart=@mako@/bin/mako
+Restart=on-failure

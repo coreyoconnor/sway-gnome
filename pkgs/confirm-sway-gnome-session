@@ -33,24 +33,20 @@ done
 
 # dbus-send --print-reply --dest=org.freedesktop.portal.Settings /org/freedesktop/portal/Settings org.freedesktop.portal.Settings.ReadAll
 
-# Set the maximum wait time in seconds
-TIMEOUT=5
-DELAY=0.1
-MAX_ATTEMPTS=$(echo "$TIMEOUT / $DELAY" | bc 2>/dev/null || echo 50)
-ATTEMPTS=0
-
+# Wait up to 5 seconds for the Wayland display socket to appear
 echo "Waiting for Wayland display to become ready..."
 
-# Loop until WAYLAND_DISPLAY is set and the socket file exists in XDG_RUNTIME_DIR
-while [[ -z "$WAYLAND_DISPLAY" || ! -S "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" ]]; do
-    if (( ATTEMPTS >= MAX_ATTEMPTS )); then
-        echo "Error: Timed out waiting for Wayland display after ${TIMEOUT} seconds." >&2
-        exit 1
+for (( attempts = 0; attempts < 50; attempts++ )); do
+    if [[ -n "$WAYLAND_DISPLAY" && -S "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" ]]; then
+        break
     fi
-
-    sleep $DELAY
-    ((ATTEMPTS++))
+    sleep 0.1
 done
+
+if [[ -z "$WAYLAND_DISPLAY" || ! -S "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" ]]; then
+    echo "Error: Timed out waiting for Wayland display after 5 seconds." >&2
+    exit 1
+fi
 
 echo "Wayland display (${WAYLAND_DISPLAY}) is ready. Proceeding..."
 

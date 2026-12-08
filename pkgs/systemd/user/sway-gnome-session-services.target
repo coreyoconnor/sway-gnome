@@ -66,3 +66,6 @@ Wants=user-dirs-update-gtk.service
 
 # Notifies the user about their calendar events
 Wants=evolution-alarm-notify.service
+
+# Notification daemon
+Wants=mako@sway-gnome.service

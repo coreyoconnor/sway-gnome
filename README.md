@@ -5,13 +5,13 @@
 --------------------------------------------------------------------------------
 
 Allows you to use [Sway](https://github.com/swaywm/sway), a tiling window manager, with GNOME 3 session
-infrastructure on NixOS 26.05.
+infrastructure on NixOS 26.11.
 
 ## Work in progress
 
 - Proper systemd integration. (Huge props to GNOME devs for making this work!)
-- Most gnome services available.
-- flatpack in gnome software
+- Most GNOME services available.
+- Flatpak in GNOME Software
 - keyring integration
 
 ## What this enables
@@ -30,7 +30,7 @@ The `gnome-control-center`, `Settings`, largely works as expected:
  * default apps settings
  * search settings
 
- These settings immediately crash will result in `Settings` unable to start again:
+ These settings crash `Settings`, leaving it unable to start again:
 
 * multitasking settings
 
@@ -51,7 +51,7 @@ EG: https://github.com/coreyoconnor/home-hive/blob/main/modules/default.nix#L25
 
 2. You **must** add `include /etc/sway/config.d/*` to your sway config
 
-Use the `nixos-25.05` branch for NixOS 25.05.
+Use the `nixos-26.11` branch for NixOS 26.11.
 
 # Related Projects
 

@@ -34,7 +34,6 @@ export XDG_SESSION_TYPE=wayland
 export SESSION_TARGET=gnome-session@sway-gnome.target
 VARIABLES="XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE"
 VARIABLES="${VARIABLES} DISPLAY I3SOCK SWAYSOCK WAYLAND_DISPLAY"
-WITH_CLEANUP=1
 
 export PATH=@systemd@/bin:$PATH
 
@@ -62,7 +61,7 @@ session_cleanup () {
 }
 trap session_cleanup INT TERM
 
-@gnomeSession@/bin/gnome-session --session=sway-gnome --debug
+@gnomeSession@/bin/gnome-session --session=sway-gnome
 EXIT_CODE=$?
 
 # run cleanup handler on normal exit

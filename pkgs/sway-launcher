@@ -5,13 +5,12 @@ set -ex
 
 export MOZ_ENABLE_WAYLAND=1
 export QT_QPA_PLATFORM=wayland-egl
-export QT_QPA_PLATFORMTHEME=gnome
+export QT_QPA_PLATFORMTHEME=adwaita
 export QT_WAYLAND_DECORATION=adwaita
 export QT_STYLE_OVERRIDE=adwaita-dark
 export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 export GTK_USE_PORTAL=1
 export NIXOS_XDG_OPEN_USE_PORTAL=1
-export GNOME_SESSION_DEBUG=1
 # Fix for some Java AWT applications (e.g. Android Studio),
 # use this if they aren't displayed properly:
 export _JAVA_AWT_WM_NONREPARENTING=1
@@ -24,7 +23,7 @@ export SWAY_NOTIFY_SOCKET=${NOTIFY_SOCKET}
 unset NOTIFY_SOCKET
 
 export QT_IM_MODULE=fcitx
-export QT_IM_MODULES="wayland;fcitx;ibus"
+export QT_IM_MODULES="wayland;fcitx"
 export GTK_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 export ANKI_WAYLAND=1
