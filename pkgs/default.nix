@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.sway-gnome;
-in {
+in rec {
   sway = pkgs.sway.override {
     sway-unwrapped = cfg.package;
     dbusSupport = false;

@@ -22,6 +22,9 @@ Conflicts=gnome-session-services.target
 Requires=sway-gnome-session-basic-services.target
 After=sway-gnome-session-basic-services.target
 
+Wants=xdg-desktop-autostart.target
+Before=xdg-desktop-autostart.target
+
 # Manages monitor color calibration and night-light
 # Wants=org.gnome.SettingsDaemon.Color.target
 

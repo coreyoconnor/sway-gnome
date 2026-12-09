@@ -1,5 +1,5 @@
 [Unit]
-Description=GNOME basic session services
+Description=Sway-GNOME basic session services
 OnFailure=gnome-session-shutdown.target
 OnFailureJobMode=replace-irreversibly
 DefaultDependencies=no
@@ -16,9 +16,6 @@ Before=gnome-session.target
 
 Requires=sway.service
 After=sway.service
-
-Wants=xdg-desktop-autostart.target
-Before=xdg-desktop-autostart.target
 
 Conflicts=gnome-session-basic-services.target
 
