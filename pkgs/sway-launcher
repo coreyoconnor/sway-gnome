@@ -19,6 +19,7 @@ export XDG_CURRENT_DESKTOP="sway:GNOME"
 export XDG_SESSION_DESKTOP=sway
 export XDG_SESSION_TYPE=wayland
 export XCURSOR_SIZE=48
+export WLR_XWAYLAND=@xwayland-wrapper@
 export SWAY_NOTIFY_SOCKET=${NOTIFY_SOCKET}
 unset NOTIFY_SOCKET
 

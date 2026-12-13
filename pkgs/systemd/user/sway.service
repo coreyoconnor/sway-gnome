@@ -31,6 +31,7 @@ Slice=session.slice
 # which runs 'systemd-notify --ready'
 Type=notify
 NotifyAccess=all
+SyslogIdentifier=sway-gnome
 ExecStart=@swayLauncher@
 ExecStopPost=-/bin/sh -c 'test "$SERVICE_RESULT" != "exec-condition" && systemctl --user unset-environment GNOME_SETUP_DISPLAY WAYLAND_DISPLAY DISPLAY XAUTHORITY'
 

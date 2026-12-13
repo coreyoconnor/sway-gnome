@@ -50,11 +50,19 @@ in rec {
     };
   };
 
+  xwayland-wrapper = pkgs.replaceVarsWith {
+    src = ./xwayland-wrapper;
+    isExecutable = true;
+    replacements = {
+        inherit (pkgs) bash xwayland;
+    };
+  };
+
   sway-launcher = pkgs.replaceVarsWith {
     src = ./sway-launcher;
     isExecutable = true;
     replacements = {
-        inherit sway;
+        inherit sway xwayland-wrapper;
         inherit (pkgs) bash;
     };
   };

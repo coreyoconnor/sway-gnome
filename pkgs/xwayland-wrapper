@@ -1,0 +1,3 @@
+#!@bash@/bin/bash
+echo "sway-gnome: starting Xwayland" >&2
+exec @xwayland@/bin/Xwayland "$@" > /dev/null 2>&1
